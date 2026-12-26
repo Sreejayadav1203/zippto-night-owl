@@ -9,7 +9,7 @@ BANDS = ["00-02", "02-04", "06-12", "12-18", "18-22", "22-24"]
 
 @st.cache_data
 def load():
-    d = pd.read_parquet(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "orders.parquet"))
+    d = pd.read_parquet(os.path.join(os.path.dirname(os.path.abspath(__file__)), "orders.parquet"))
     h = d.hr.astype(int)
     d["period"] = np.where(h < 4, "Night", "Day")
     d["band"] = np.select([h < 2, h < 4, h < 12, h < 18, h < 22], BANDS[:5], BANDS[5])

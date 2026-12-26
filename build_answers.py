@@ -9,10 +9,10 @@ parts=re.split(r'^-- Q(\d+)\n',sql,flags=re.M)
 queries=[parts[i+1].strip() for i in range(1,len(parts),2)]
 assert len(queries)==12
 for x in queries: c.execute(x)
-with open(os.path.join(here,'..','reports','M3_answer_table.csv'),'w',newline='',encoding='utf-8-sig') as f:
+with open(os.path.join(here,'M3_answer_table.csv'),'w',newline='',encoding='utf-8-sig') as f:
     w=csv.writer(f); w.writerow(['#','Question','Answer','Query'])
     for i in range(12): w.writerow([i+1,Q[i],A[i],queries[i]])
-with open(os.path.join(here,'..','reports','M3_answers.md'),'w',encoding='utf-8') as f:
+with open(os.path.join(here,'M3_answers.md'),'w',encoding='utf-8') as f:
     f.write('# M3: The 12 questions\n\nNight = 00:00–04:00 IST. Since launch = 28 Sep 2026 onwards. Queries run on the tables built by the cleaning section of `src/zippto_queries.sql`.\n\n| # | Question | Answer |\n|---|---|---|\n')
     for i in range(12): f.write(f'| {i+1} | {Q[i]} | {A[i]} |\n')
     f.write('\n## Queries\n')
